@@ -1,10 +1,10 @@
 # Intercambio de regalos
 
-Aplicación React para organizar el sorteo y consultar asignaciones desde distintos dispositivos. La interfaz se publica en Cloudflare Pages; la base de datos vive en Supabase.
+Aplicación React para organizar el sorteo y consultar asignaciones desde distintos dispositivos. La interfaz y su API se publican en Cloudflare Workers; la base de datos vive en Supabase.
 
-## Variables secretas de Cloudflare Pages
+## Variables secretas del Worker en Cloudflare
 
-Configura estas variables para los entornos Production y Preview:
+Configura estas variables como secretos del Worker y también para las versiones Preview si las habilitas:
 
 - `SUPABASE_URL`: URL del proyecto Supabase.
 - `SUPABASE_SECRET_KEY`: clave secreta `sb_secret_…` de Supabase. Solo la usan las funciones del servidor de Cloudflare; nunca la expongas en el navegador ni en GitHub.
@@ -20,18 +20,18 @@ No uses `VITE_` como prefijo para estas variables.
 
 La tabla tiene RLS habilitado y no concede acceso directo a `anon` ni a `authenticated`. Las funciones de Cloudflare usan la clave secreta del servidor. El endpoint de consulta responde con un solo destinatario, nunca con la lista completa de asignaciones.
 
-## Conexión de Cloudflare
+## Conexión de Cloudflare Workers Builds
 
-Conecta el repositorio `Boundedman/intercambio-regalos-navideno` desde **Workers & Pages → Create application → Pages → Connect to Git**. Usa `main` como rama de producción, `npm run build` como comando de compilación y `dist` como directorio de salida. Cloudflare necesita permiso de GitHub para leer este repositorio privado.
+Conecta el repositorio `Boundedman/intercambio-regalos-navideno` desde **Workers & Pages → Create application → GitHub**. Usa `main` como rama de producción y `npm run build` como comando de compilación. El nombre del Worker debe coincidir con `intercambio-regalos-navideno` en `wrangler.jsonc`; el comando de despliegue predeterminado es `npx wrangler deploy`. Cloudflare necesita permiso de GitHub para leer este repositorio privado.
 
 ## Desarrollo local
 
 ```sh
 npm install
-npm run pages:local
+npm run worker:dev
 ```
 
-Las rutas `functions/api` son Cloudflare Pages Functions. El comando ejecuta la compilación y Wrangler en `http://localhost:8788`. Copia `.dev.vars.example` a `.dev.vars` y agrega los valores del proyecto; `.dev.vars` está excluido de Git.
+El comando compila la interfaz y ejecuta el Worker localmente. Copia `.dev.vars.example` a `.dev.vars` y agrega los valores del proyecto; `.dev.vars` está excluido de Git.
 
 ## Privacidad del sorteo
 
