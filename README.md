@@ -28,10 +28,10 @@ Conecta el repositorio `Boundedman/intercambio-regalos-navideno` desde **Workers
 
 ```sh
 npm install
-npm run build
+npm run pages:local
 ```
 
-Las rutas `functions/api` son Cloudflare Pages Functions. Para probarlas localmente se necesita Wrangler y un archivo `.dev.vars` con las mismas tres variables; ese archivo está excluido de Git.
+Las rutas `functions/api` son Cloudflare Pages Functions. El comando ejecuta la compilación y Wrangler en `http://localhost:8788`. Copia `.dev.vars.example` a `.dev.vars` y agrega los valores del proyecto; `.dev.vars` está excluido de Git.
 
 ## Privacidad del sorteo
 

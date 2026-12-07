@@ -3,7 +3,20 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build --configLoader runner", "preview": "vite preview" },
-  "dependencies": { "@supabase/supabase-js": "^2.90.0", "react": "^19.0.0", "react-dom": "^19.0.0" },
-  "devDependencies": { "vite": "^6.0.0" }
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --configLoader runner",
+    "preview": "vite preview",
+    "pages:dev": "wrangler pages dev dist",
+    "pages:local": "npm run build && wrangler pages dev dist"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "wrangler": "^4.171.1"
+  }
 }
