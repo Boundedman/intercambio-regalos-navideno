@@ -142,6 +142,9 @@
     .review-count { border-block:1px solid var(--line); padding:12px 0; margin:15px 0; color:var(--pine); font-weight:700; }
     .dialog-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
     .small-note { color:var(--muted); font-size:.8rem; }
+    .organizer-label { display:block; color:var(--pine); font-weight:700; margin:16px 0 8px; }
+    .connection-error { display:flex; justify-content:space-between; align-items:center; gap:14px; margin:0 auto 20px; padding:14px 17px; border:1px solid #e8c9c2; border-radius:10px; color:#79332e; background:#fff4f1; font-size:.9rem; }
+    .connection-error .secondary { flex:none; }
     @media (max-width:700px) {
       main { margin-top:27px; }
       .hero { grid-template-columns:1fr; min-height:auto; padding:35px 27px 28px; }
@@ -157,6 +160,7 @@
       .panel-footer .primary { width:100%; }
       .lookup-form { flex-direction:column; }
       .lookup-form .primary { width:100%; }
+      .connection-error { align-items:flex-start; flex-direction:column; }
     }
     @media (max-width:390px) {
       .topbar { padding-inline:16px; }
