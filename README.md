@@ -16,7 +16,7 @@ No uses `VITE_` como prefijo para estas variables.
 
 1. Crea un proyecto Supabase.
 2. En **SQL Editor**, ejecuta el archivo `supabase/migrations/202612070001_gift_exchange.sql`.
-3. Copia la URL del proyecto y su clave secreta en las variables de Cloudflare Pages.
+3. Copia la URL del proyecto y su clave secreta en las variables secretas del Worker de Cloudflare.
 
 La tabla tiene RLS habilitado y no concede acceso directo a `anon` ni a `authenticated`. Las funciones de Cloudflare usan la clave secreta del servidor. El endpoint de consulta responde con un solo destinatario, nunca con la lista completa de asignaciones.
 
