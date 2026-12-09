@@ -7,7 +7,11 @@ export async function onRequestPost({ request, env }) {
   if (!name) return json({ error: 'Escribe tu nombre para continuar.' }, 400);
 
   try {
-    const { data, error } = await getSupabase(env).rpc('lookup_gift_exchange_recipient', { p_name: name });
+    const { data, error } = await getSupabase(env).rpc('lookup_gift_exchange_recipient_once', { p_name: name });
+    if (error?.code === 'P0001') return json({ error: error.message }, 409);
+    if (error?.code === 'PGRST202') {
+      return json({ error: 'Falta aplicar o recargar la migración de consulta de una sola vez en Supabase.' }, 503);
+    }
     if (error) throw error;
     if (!data) return json({ found: false });
     return json({ found: true, recipient: data });

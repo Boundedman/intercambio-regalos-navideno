@@ -19,7 +19,11 @@ async function requestJson(url, options) {
   const response = await fetch(url, options);
   let result;
   try { result = await response.json(); } catch { throw new Error('El servicio todavía no está conectado.'); }
-  if (!response.ok) throw new Error(result.error || 'No se pudo completar la solicitud.');
+  if (!response.ok) {
+    const error = new Error(result.error || 'No se pudo completar la solicitud.');
+    error.status = response.status;
+    throw error;
+  }
   return result;
 }
 
@@ -240,7 +244,10 @@ function Lookup({ draw }) {
       });
       if (!result.found) throw new Error('No encontramos ese nombre. Revisa cómo está escrito e inténtalo de nuevo.');
       setRecipient(result.recipient); setPending('');
-    } catch (requestError) { setError(requestError.message); }
+    } catch (requestError) {
+      setError(requestError.message);
+      if (requestError.status === 409) setPending('');
+    }
     finally { setLoading(false); }
   }
 
@@ -254,9 +261,9 @@ function Lookup({ draw }) {
           <div className="lookup-form"><select className="lookup-input lookup-select" id="lookupName" value={name} required onChange={event => { setName(event.target.value); setError(''); setPending(''); setRecipient(''); }}><option value="" disabled>Selecciona tu nombre</option>{draw.names.map(person => <option value={person} key={person}>{displayName(person)}</option>)}</select><button className="primary" type="submit">Descubrir a quién te toca <span aria-hidden="true">→</span></button></div>
         </form>
         <p className="status" role="status" aria-live="polite">{error}</p>
-        {pending && !recipient && <div className="safety"><strong>Antes de descubrirlo…</strong><p>Asegúrate de que nadie más esté mirando la pantalla. Tu asignación es una sorpresa.</p><button className="primary" disabled={loading} onClick={reveal}>{loading ? 'Consultando…' : 'Sí, estoy a solas. Ver mi asignación'}</button></div>}
+        {pending && !recipient && <div className="safety"><strong>Antes de descubrirlo…</strong><p>Asegúrate de que nadie más esté mirando la pantalla. Tu asignación solo se puede consultar una vez.</p><button className="primary" disabled={loading} onClick={reveal}>{loading ? 'Consultando…' : 'Sí, estoy a solas. Ver mi asignación'}</button></div>}
         {recipient && <div className="result-card" aria-live="polite"><Confetti /><GiftIllustration result /><span className="result-label">Te toca preparar un regalo para…</span><strong className="recipient">{displayName(recipient)}</strong><p>¡Que comience la magia de regalar! <Sparkle className="result-star" /></p><button className="secondary next-participant" onClick={() => { setRecipient(''); setPending(''); setName(''); }}>Ocultar resultado y pasar el dispositivo</button></div>}
-        <div className="privacy-note"><span className="lock"><LockIcon /></span><span>El sorteo es compartido entre dispositivos. Cada consulta devuelve un solo destinatario; asegúrate de que nadie más mire la pantalla.</span></div>
+        <div className="privacy-note"><span className="lock"><LockIcon /></span><span>El sorteo es compartido entre dispositivos. Cada asignación se revela una sola vez; asegúrate de que nadie más mire la pantalla.</span></div>
       </div>
     </div>
   </section>;
