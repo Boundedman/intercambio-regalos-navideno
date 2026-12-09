@@ -17,7 +17,7 @@ export async function onRequestGet({ env }) {
 }
 
 function normalized(name) {
-  return name.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
+  return name.trim().normalize('NFC').toLocaleLowerCase('es');
 }
 
 function randomIndex(max) {
