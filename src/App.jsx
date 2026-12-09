@@ -246,12 +246,12 @@ function Lookup({ draw }) {
 
   return <section className="screen active" aria-labelledby="lookup-title">
     <ProgressSteps active={3} />
-    <div className="section-heading"><div><Step number="3">Tu sorpresa</Step><h1 id="lookup-title">Descubre tu asignación</h1><p>Escribe tu nombre para consultar a quién le toca recibir tu regalo.</p></div></div>
+    <div className="section-heading"><div><Step number="3">Tu sorpresa</Step><h1 id="lookup-title">Descubre tu asignación</h1><p>Elige tu nombre para consultar a quién le toca recibir tu regalo.</p></div></div>
     <div className="lookup-wrap">
       <div className="panel lookup-panel">
         <form onSubmit={findParticipant}>
           <label htmlFor="lookupName">Tu nombre</label>
-          <div className="lookup-form"><input className="lookup-input" id="lookupName" value={name} maxLength={50} list="participant-options" autoComplete="off" placeholder="Por ejemplo, Jorge" required onChange={event => { setName(event.target.value); setError(''); }} /><datalist id="participant-options">{draw.names.map(person => <option value={person} key={person} />)}</datalist><button className="primary" type="submit">Descubrir a quién te toca <span aria-hidden="true">→</span></button></div>
+          <div className="lookup-form"><select className="lookup-input lookup-select" id="lookupName" value={name} required onChange={event => { setName(event.target.value); setError(''); setPending(''); setRecipient(''); }}><option value="" disabled>Selecciona tu nombre</option>{draw.names.map(person => <option value={person} key={person}>{displayName(person)}</option>)}</select><button className="primary" type="submit">Descubrir a quién te toca <span aria-hidden="true">→</span></button></div>
         </form>
         <p className="status" role="status" aria-live="polite">{error}</p>
         {pending && !recipient && <div className="safety"><strong>Antes de descubrirlo…</strong><p>Asegúrate de que nadie más esté mirando la pantalla. Tu asignación es una sorpresa.</p><button className="primary" disabled={loading} onClick={reveal}>{loading ? 'Consultando…' : 'Sí, estoy a solas. Ver mi asignación'}</button></div>}

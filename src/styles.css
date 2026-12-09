@@ -313,6 +313,7 @@ main { margin-top: clamp(32px, 6vw, 60px); }
 .icon-button:hover { background: #fbefec; transform: scale(1.05); }
 .add-row { margin-top: 19px; }
 .add-row input, .lookup-input { min-height: 48px; border-radius: 10px; border-color: #dfe4dc; background: #fff; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+.lookup-select { cursor: pointer; }
 .add-row input:focus, .lookup-input:focus { outline: 0; border-color: #719c82; box-shadow: 0 0 0 4px rgba(42, 105, 76, .12); }
 .form-error { color: var(--color-accent-dark); }
 .panel-footer { margin-top: 18px; }
