@@ -16,7 +16,7 @@ No uses `VITE_` como prefijo para estas variables.
 1. Crea un proyecto Supabase.
 2. En **SQL Editor**, ejecuta el archivo `supabase/migrations/202612070001_gift_exchange.sql`.
 3. Copia la URL del proyecto y su clave secreta en las variables secretas del Worker de Cloudflare.
-4. Para limitar cada asignación a una sola consulta, ejecuta también `supabase/migrations/202612080001_one_time_recipient_views.sql`. Si ya habías creado la tabla con la primera migración, ejecuta solo esta nueva.
+4. Ejecuta también `supabase/migrations/202612080001_one_time_recipient_views.sql`. Esta migración limita cada asignación a una consulta y borra el sorteo existente de `gift_exchange_draws` para permitir crear uno nuevo. Si ya habías creado la tabla con la primera migración, ejecuta solo esta nueva. Si ya ejecutaste esta migración antes, puedes volver a ejecutarla para limpiar el sorteo actual.
 
 La tabla tiene RLS habilitado y no concede acceso directo a `anon` ni a `authenticated`. Las funciones de Cloudflare usan la clave secreta del servidor. El endpoint de consulta responde con un solo destinatario, nunca con la lista completa de asignaciones.
 

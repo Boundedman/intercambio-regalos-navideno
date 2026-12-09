@@ -61,3 +61,6 @@ $$;
 
 revoke all on function public.lookup_gift_exchange_recipient_once(text) from public, anon, authenticated;
 grant execute on function public.lookup_gift_exchange_recipient_once(text) to service_role;
+
+-- Remove the existing draw and its viewed state so the organizer can create a fresh draw.
+delete from public.gift_exchange_draws;
