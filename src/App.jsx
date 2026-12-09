@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const INITIAL_NAMES = ['Jorge', 'Liz', 'Megan', 'kory', 'Tristán', 'mateo', 'Isaías', 'Daniel', 'Anahí', 'Liliana', 'mariana'];
 
