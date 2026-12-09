@@ -4,9 +4,8 @@ Aplicación React para organizar el sorteo y consultar asignaciones desde distin
 
 ## Variables secretas del Worker en Cloudflare
 
-Configura estas variables como secretos del Worker y también para las versiones Preview si las habilitas:
+`SUPABASE_URL` está definida en `wrangler.jsonc` como variable pública. Configura estos dos valores como secretos del Worker, también para las versiones Preview si las habilitas:
 
-- `SUPABASE_URL`: URL del proyecto Supabase.
 - `SUPABASE_SECRET_KEY`: clave secreta `sb_secret_…` de Supabase. Solo la usan las funciones del servidor de Cloudflare; nunca la expongas en el navegador ni en GitHub.
 - `ORGANIZER_CODE`: código privado que la persona organizadora escribirá al confirmar el sorteo.
 

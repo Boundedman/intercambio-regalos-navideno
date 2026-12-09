@@ -3,6 +3,12 @@
   "name": "intercambio-regalos-navideno",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-07",
+  "vars": {
+    "SUPABASE_URL": "https://gvtfyzaiooxihaembzqf.supabase.co"
+  },
+  "secrets": {
+    "required": ["ORGANIZER_CODE", "SUPABASE_SECRET_KEY"]
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
